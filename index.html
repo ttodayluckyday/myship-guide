@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商品型錄與賣場總覽</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --text: #2b2b2b;
+      --sub: #666666;
+      --accent: #e86f52;
+      --border: #e6e1d8;
+      --tag-bg: #fff1ed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 48px;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    /* 首頁賣場快速連結區 */
+    .shops-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .shops-box h1 { font-size: 1.4rem; margin-bottom: 6px; }
+    .shops-box p { font-size: 0.9rem; color: var(--sub); margin-bottom: 14px; }
+
+    .shop-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .shop-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #fff8f6;
+      color: var(--accent);
+      border: 1px solid rgba(232, 111, 82, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .shop-btn:hover { background: var(--accent); color: #fff; }
+
+    /* 分類篩選列 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 商品型錄網格 */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .products { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #eeeae3;
+      display: block;
+    }
+
+    .item-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--tag-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .item-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
+    .item-price { font-size: 0.9rem; color: var(--sub); margin-bottom: 10px; }
+
+    .go-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="shops-box">
+      <h1>商品型錄與賣場總覽</h1>
+      <p>可先點選下方各賣場直接逛逛，或在下方按分類查看目前上架商品。</p>
+      <div class="shop-links">
+        <a class="shop-btn" href="https://myship.7-11.com.tw/賣場1" target="_blank" rel="noopener noreferrer">A 區｜扭蛋賣場 ↗</a>
+        <a class="shop-btn" href="https://myship.7-11.com.tw/賣場2" target="_blank" rel="noopener noreferrer">B 區｜玩偶吊飾賣場 ↗</a>
+        <a class="shop-btn" href="https://myship.7-11.com.tw/賣場3" target="_blank" rel="noopener noreferrer">C 區｜卡牌周邊賣場 ↗</a>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-cat="all">全部商品</button>
+      <button class="filter-btn" data-cat="gashapon">扭蛋</button>
+      <button class="filter-btn" data-cat="plush">玩偶吊飾</button>
+      <button class="filter-btn" data-cat="card">卡牌周邊</button>
+    </div>
+
+    <main class="products" id="productGrid">
+      <!-- 商品 1：data-cat 對應上方分類 -->
+      <article class="item" data-cat="gashapon">
+        <img src="images/item-01.jpg" alt="商品1圖片" />
+        <div class="item-body">
+          <div>
+            <span class="cat-tag">扭蛋</span>
+            <div class="item-title">範例扭蛋 A 款（附蛋紙）</div>
+            <div class="item-price">$120 / 個・現貨</div>
+          </div>
+          <a class="go-btn" href="https://myship.7-11.com.tw/賣場1" target="_blank" rel="noopener noreferrer">前往對應賣場 ↗</a>
+        </div>
+      </article>
+
+      <!-- 商品 2 -->
+      <article class="item" data-cat="plush">
+        <img src="images/item-02.jpg" alt="商品2圖片" />
+        <div class="item-body">
+          <div>
+            <span class="cat-tag">玩偶吊飾</span>
+            <div class="item-title">範例吊飾 B 款</div>
+            <div class="item-price">$380 / 個・現貨</div>
+          </div>
+          <a class="go-btn" href="https://myship.7-11.com.tw/賣場2" target="_blank" rel="noopener noreferrer">前往對應賣場 ↗</a>
+        </div>
+      </article>
+
+      <!-- 商品 3 -->
+      <article class="item" data-cat="card">
+        <img src="images/item-03.jpg" alt="商品3圖片" />
+        <div class="item-body">
+          <div>
+            <span class="cat-tag">卡牌周邊</span>
+            <div class="item-title">範例卡套 C 款</div>
+            <div class="item-price">$250 / 包・現貨</div>
+          </div>
+          <a class="go-btn" href="https://myship.7-11.com.tw/賣場3" target="_blank" rel="noopener noreferrer">前往對應賣場 ↗</a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.item');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-cat');
+        items.forEach((item) => {
+          const cat = item.getAttribute('data-cat');
+          if (selected === 'all' || cat === selected) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
